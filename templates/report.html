@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Scan Report | PhishGuard{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div>
+    <div class="eyebrow">SCAN RESULTS</div>
+    <h1>Website analysis report</h1>
+    <p class="muted break-all">{{ url }}</p>
+  </div>
+  <a class="btn secondary" href="{{ url_for('home') }}">← Scan another URL</a>
+</header>
+
+<section class="result-banner {% if is_safe %}safe{% else %}unsafe{% endif %}">
+  <div class="result-symbol">{% if is_safe %}✓{% else %}!{% endif %}</div>
+  <div class="result-main">
+    <div class="eyebrow">{% if is_safe %}LOWER RISK INDICATORS{% else %}SUSPICIOUS INDICATORS FOUND{% endif %}</div>
+    <h2>{{ result }}</h2>
+    <p>{% if is_safe %}The checks did not identify enough phishing indicators to classify this URL as unsafe.{% else %}Several checks flagged suspicious characteristics. Avoid entering passwords or sensitive information until the site is independently verified.{% endif %}</p>
+  </div>
+  <div class="risk-score">
+    <strong>{{ risk_score }}<small>/100</small></strong>
+    <span>Risk score</span>
+    <span class="risk-level">{{ risk_level }} risk</span>
+  </div>
+</section>
+
+<section class="panel" style="margin-top:20px">
+  <div class="panel-heading">
+    <div><h3>Actual website & domain details</h3><p class="muted">Observed values collected during this scan. WHOIS fields may be unavailable when the registry does not publish them.</p></div>
+  </div>
+  <div class="two-col">
+    <div>
+      <h4>Domain and registration</h4>
+      <ul class="feature-list">
+        <li><span class="bullet success-dot"></span><strong>Domain:</strong>&nbsp;{{ details.domain }}</li>
+        <li><span class="bullet success-dot"></span><strong>Root domain:</strong>&nbsp;{{ details.root_domain }}</li>
+        <li><span class="bullet success-dot"></span><strong>Creation date:</strong>&nbsp;{{ details.domain_creation_date }}</li>
+        <li><span class="bullet success-dot"></span><strong>Domain age:</strong>&nbsp;{{ details.domain_age }}</li>
+        <li><span class="bullet success-dot"></span><strong>Expiry date:</strong>&nbsp;{{ details.domain_expiry_date }}</li>
+        <li><span class="bullet success-dot"></span><strong>Last updated:</strong>&nbsp;{{ details.domain_updated_date }}</li>
+        <li><span class="bullet success-dot"></span><strong>Registrar:</strong>&nbsp;{{ details.domain_registrar }}</li>
+        <li><span class="bullet success-dot"></span><strong>Name servers:</strong>&nbsp;{{ details.name_servers }}</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Network and HTTP response</h4>
+      <ul class="feature-list">
+        <li><span class="bullet success-dot"></span><strong>Protocol:</strong>&nbsp;{{ details.protocol }}</li>
+        <li><span class="bullet success-dot"></span><strong>Port:</strong>&nbsp;{{ details.port }}</li>
+        <li><span class="bullet success-dot"></span><strong>DNS status:</strong>&nbsp;{{ details.dns_status }}</li>
+        <li><span class="bullet success-dot"></span><strong>Resolved IP:</strong>&nbsp;{{ details.dns_ip }}</li>
+        <li><span class="bullet success-dot"></span><strong>HTTP status:</strong>&nbsp;{{ details.http_status }}</li>
+        <li><span class="bullet success-dot"></span><strong>Content type:</strong>&nbsp;{{ details.content_type }}</li>
+        <li><span class="bullet success-dot"></span><strong>Redirects:</strong>&nbsp;{{ details.redirect_count }}</li>
+        <li><span class="bullet success-dot"></span><strong>Server header:</strong>&nbsp;{{ details.server }}</li>
+        <li><span class="bullet success-dot"></span><strong>Fetch result:</strong>&nbsp;{{ details.fetch_error }}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="panel" style="margin-top:20px">
+  <div class="panel-heading"><div><h3>Page content analysis</h3><p class="muted">Values extracted from the fetched page.</p></div></div>
+  <ul class="feature-list">
+    <li><span class="bullet success-dot"></span><strong>Page title:</strong>&nbsp;{{ details.page_title }}</li>
+    <li><span class="bullet success-dot"></span><strong>URL length:</strong>&nbsp;{{ details.url_length }}</li>
+    <li><span class="bullet success-dot"></span><strong>Page text length:</strong>&nbsp;{{ details.page_text_length }} characters</li>
+    <li><span class="bullet success-dot"></span><strong>Internal links:</strong>&nbsp;{{ details.internal_links }}</li>
+    <li><span class="bullet success-dot"></span><strong>External links:</strong>&nbsp;{{ details.external_links }}</li>
+    <li><span class="bullet success-dot"></span><strong>Forms:</strong>&nbsp;{{ details.forms_count }}</li>
+    <li><span class="bullet success-dot"></span><strong>Images:</strong>&nbsp;{{ details.images_count }}</li>
+    <li><span class="bullet success-dot"></span><strong>Scripts:</strong>&nbsp;{{ details.scripts_count }}</li>
+    <li><span class="bullet success-dot"></span><strong>iframes:</strong>&nbsp;{{ details.iframes_count }}</li>
+    <li><span class="bullet success-dot"></span><strong>Embedded objects:</strong>&nbsp;{{ details.embeds_count }}</li>
+    <li><span class="bullet success-dot"></span><strong>Favicon:</strong>&nbsp;{{ details.favicon }}</li>
+  </ul>
+  {% if details.form_actions %}
+    <h4 style="margin-top:16px">Form submission targets</h4>
+    <ul class="feature-list">
+      {% for action in details.form_actions %}
+        <li><span class="bullet danger-dot"></span>{{ action }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+<div class="two-col" style="margin-top:20px">
+  <section class="panel">
+    <div class="panel-heading">
+      <div><h3>Detected threats & explanations</h3><p class="muted">What triggered the check, why it matters, and the evidence found.</p></div>
+      <span class="count danger">{{ threat_findings|length }}</span>
+    </div>
+    {% if threat_findings %}
+      {% for item in threat_findings %}
+        <article class="threat-detail" style="padding:13px 0;border-bottom:1px solid #e8ebef">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="bullet {% if item.severity == 'warning' %}success-dot{% else %}danger-dot{% endif %}"></span>
+            <strong>{{ item.name }}</strong>
+          </div>
+          <p style="margin:7px 0 5px">{{ item.explanation }}</p>
+          <p class="muted" style="font-size:12px;margin:0"><strong>Evidence:</strong> {{ item.evidence }}</p>
+        </article>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state">No suspicious feature checks were returned.</div>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <div class="panel-heading">
+      <div><h3>Positive signals</h3><p class="muted">Feature checks that did not return a suspicious value.</p></div>
+      <span class="count success">{{ safe_features|length }}</span>
+    </div>
+    {% if safe_features %}
+      <ul class="feature-list">{% for item in safe_features %}<li><span class="bullet success-dot"></span>{{ item }}</li>{% endfor %}</ul>
+    {% else %}
+      <div class="empty-state">No positive signals to display.</div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PhishGuard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if session.get('user') %}
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">P</span><span>PhishGuard</span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">⌂ <span>URL Scanner</span></a>
+    <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+    <a class="nav-link {% if request.endpoint == 'history' %}active{% endif %}" href="{{ url_for('history') }}">◷ <span>Scan History</span></a>
+    <a class="nav-link {% if request.endpoint == 'usecases' %}active{% endif %}" href="{{ url_for('usecases') }}">◇ <span>Use Cases</span></a>
+    <div class="sidebar-bottom">
+      <div class="user-mini"><div class="avatar">{{ session.user.name[:1]|upper }}</div><div><strong>{{ session.user.name }}</strong><small>{{ session.user.email }}</small></div></div>
+      <a class="nav-link logout" href="{{ url_for('logout') }}">↪ <span>Log out</span></a>
+    </div>
+  </aside>
+  {% endif %}
+  <main class="{% if session.get('user') %}main-content{% else %}auth-main{% endif %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

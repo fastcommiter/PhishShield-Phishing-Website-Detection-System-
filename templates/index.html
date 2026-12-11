@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}URL Scanner | PhishGuard{% endblock %}
+{% block content %}
+<header class="topbar"><div><div class="eyebrow">SECURITY CENTER</div><h1>URL Scanner</h1><p class="muted">Analyze a website URL for phishing indicators.</p></div><span class="status-pill"><i></i> Detection engine ready</span></header>
+<section class="hero-panel">
+  <div class="hero-copy"><div class="eyebrow light">REAL-TIME URL ANALYSIS</div><h2>Check before you click.</h2><p>Submit a website address to inspect its URL and website characteristics using the trained machine-learning model.</p></div>
+  <div class="scan-card">
+    <div class="scan-icon">⌕</div><h3>Scan a website</h3><p class="muted">Enter the full URL, including its domain.</p>
+    <form action="{{ url_for('predict') }}" method="POST" class="scan-form">
+      <label for="url">Website URL</label>
+      <input id="url" name="name" type="url" placeholder="https://example.com" required>
+      <button class="btn primary full" type="submit">Analyze URL <span>→</span></button>
+    </form>
+    <p class="tiny-note">Only scan websites you are authorized to inspect. A model result is an indicator, not a guarantee.</p>
+  </div>
+</section>
+<section class="info-grid">
+  <article class="info-card"><span class="info-icon blue">◎</span><h3>URL inspection</h3><p>Checks URL structure, domain signals, redirects and other extracted characteristics.</p></article>
+  <article class="info-card"><span class="info-icon purple">▦</span><h3>ML classification</h3><p>Uses your trained classification model to estimate whether a URL is suspicious.</p></article>
+  <article class="info-card"><span class="info-icon green">◷</span><h3>Scan history</h3><p>Review previous scans and your security activity from the dashboard.</p></article>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Use Cases | PhishGuard{% endblock %}
+{% block content %}
+<header class="topbar"><div><div class="eyebrow">APPLICATION GUIDE</div><h1>Use cases</h1><p class="muted">Where URL phishing analysis can help.</p></div></header>
+<section class="usecase-grid">
+  <article class="usecase-card"><div class="usecase-icon blue">✉</div><h3>Email link checks</h3><p>Inspect an unexpected link received by email before opening it or sharing information.</p></article>
+  <article class="usecase-card"><div class="usecase-icon purple">⌕</div><h3>Suspicious messages</h3><p>Analyze URLs shared through messages or social platforms that imitate familiar services.</p></article>
+  <article class="usecase-card"><div class="usecase-icon green">▤</div><h3>Security awareness</h3><p>Demonstrate common URL and website characteristics associated with phishing attempts.</p></article>
+  <article class="usecase-card"><div class="usecase-icon orange">⌂</div><h3>Website review</h3><p>Run an initial automated assessment of a website as one part of a broader security review.</p></article>
+</section>
+<div class="notice">Use this tool as a supporting signal only. A “Safe” prediction does not guarantee that a website is trustworthy. Avoid submitting private or sensitive URLs unless you are authorized to analyze them.</div>
+<a class="btn primary" href="{{ url_for('home') }}">Open URL scanner →</a>
+{% endblock %}

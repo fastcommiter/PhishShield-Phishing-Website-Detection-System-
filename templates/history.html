@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Scan History | PhishGuard{% endblock %}
+{% block content %}
+<header class="topbar"><div><div class="eyebrow">ACTIVITY LOG</div><h1>Scan history</h1><p class="muted">A record of URLs you've analyzed.</p></div><a class="btn primary" href="{{ url_for('home') }}">＋ New scan</a></header>
+<section class="panel">
+  <div class="panel-heading"><div><h3>All scans</h3><p class="muted">{{ scans|length }} records shown</p></div></div>
+  {% if scans %}
+  <div class="table-wrap"><table><thead><tr><th>Website URL</th><th>Result</th><th>Risk score</th><th>Date & time</th></tr></thead><tbody>
+  {% for scan in scans %}<tr><td class="url-cell">{{ scan['url'] }}</td><td><span class="tag {% if scan['is_safe'] %}tag-safe{% else %}tag-unsafe{% endif %}">{{ scan['result'] }}</span></td><td>{{ scan['risk_score'] }}/100</td><td>{{ scan['timestamp'] }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state">No scan history yet. Your completed scans will appear here.</div>{% endif %}
+</section>
+{% endblock %}

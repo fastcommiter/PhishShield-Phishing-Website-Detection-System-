@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sign in | PhishGuard{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="brand auth-brand"><span class="brand-mark">P</span><span>PhishGuard</span></div>
+  <div class="eyebrow">WEBSITE SECURITY ANALYSIS</div>
+  <h1>Welcome back</h1>
+  <p class="muted">Sign in to scan URLs and review your phishing detection activity.</p>
+  <form action="{{ url_for('verify_login') }}" method="POST" class="form-stack">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+    <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+  </form>
+  <p class="auth-foot">Don't have an account? <a href="{{ url_for('register') }}">Create one</a></p>
+  <div class="auth-foot">Phishing Detection System · Local project</div>
+</section>
+{% endblock %}

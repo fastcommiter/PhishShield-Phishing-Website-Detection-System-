@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Create account | PhishGuard{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="brand auth-brand"><span class="brand-mark">P</span><span>PhishGuard</span></div>
+  <div class="eyebrow">GET STARTED</div>
+  <h1>Create your account</h1>
+  <p class="muted">Register to start checking websites for phishing indicators.</p>
+  <form action="{{ url_for('register_submit') }}" method="POST" class="form-stack">
+    <label for="name">Full name</label>
+    <input id="name" name="name" type="text" placeholder="Your name" required autocomplete="name">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" minlength="8" placeholder="At least 8 characters" required autocomplete="new-password">
+    <label for="confirm_password">Confirm password</label>
+    <input id="confirm_password" name="confirm_password" type="password" minlength="8" placeholder="Re-enter password" required autocomplete="new-password">
+    <button class="btn primary full" type="submit">Create account <span>→</span></button>
+  </form>
+  <p class="auth-foot">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</section>
+{% endblock %}
